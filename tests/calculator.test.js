@@ -45,3 +45,8 @@ test('Salary above deduction has income tax', () => {
     assert.equal(result.incomeTax, 5800);
     assert.equal(result.netSalary, 82200);
 });
+
+test('Tax starts right above the deduction boundary', () => {
+    assert.equal(calculateSalary(34090.90).incomeTax, 0);
+    assert.ok(calculateSalary(34090.92).incomeTax > 0);
+});

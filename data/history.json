@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ea82d40c-4b59-4cf0-8537-e4df97340410",
+    "input": {
+      "grossSalary": 300000
+    },
+    "result": {
+      "grossSalary": 300000,
+      "pension": 30000,
+      "medical": 6000,
+      "standardDeduction": 30000,
+      "taxableIncome": 234000,
+      "incomeTax": 23400,
+      "netSalary": 240600
+    },
+    "createdAt": "2026-12-10T17:38:33.145Z"
+  }
+]

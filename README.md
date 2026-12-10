@@ -244,4 +244,79 @@ Downloads calculation history as a CSV file.
 | Status | Description |
 |---|---|
 | 200 | Successful request |
-| 204 | History successfully
+| 204 | History successfully cleared |
+| 400 | Invalid input or query parameters |
+| 404 | Resource not found |
+| 405 | Method not allowed |
+| 413 | Request body exceeds 10 KB |
+| 500 | Internal server error |
+
+## Storage
+
+Calculation history is stored in `data/history.json`.
+
+The application uses asynchronous file operations and a
+write queue to prevent conflicts between concurrent requests.
+Each successful calculation receives a unique ID and timestamp.
+
+## Testing
+
+Run the automated unit tests:
+
+```bash
+npm test
+```
+
+The tests cover typical salary calculations, boundary values,
+zero salary, and taxable and non-taxable income.
+
+API endpoints were also tested manually using Postman.
+
+## Bonus Features
+
+- CSV history export through `GET /api/history.csv`.
+- Handler-based routing using a JavaScript Map.
+- Centralized handling of 404 and 405 responses.
+
+## Decisions
+
+I used native Node.js without Express to understand how HTTP
+requests and responses work. I separated calculation,
+validation, storage, and HTTP utilities into independent
+modules to make the code easier to maintain and test.
+I stored tax rates and the standard deduction in a separate
+configuration file so they can be updated easily.
+I used a write queue to prevent conflicts when saving history.
+I kept intermediate calculations unrounded and formatted
+monetary values only for display and CSV export.
+
+## Screenshots
+
+### 1. Calculator Page
+
+![Calculator](screenshots/calculator.png)
+
+### 2. Calculation Result
+
+![Result](screenshots/result.png)
+
+### 3. Validation Error
+
+![Validation](screenshots/validation.png)
+
+### 4. API Testing in Postman
+
+![Postman](screenshots/postman.png)
+
+## Disclaimer
+
+This project uses a simplified educational salary calculation
+model. It is not an official Kazakhstan tax calculator.
+
+## Author
+
+- Name: Zhuldyz Yelbayeva
+- Student ID: 253593
+- Group: SE-2522
+- University: Astana IT University
+- Variant: 19 — Job Board and Internships

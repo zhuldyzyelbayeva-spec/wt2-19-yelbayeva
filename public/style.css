@@ -1,0 +1,420 @@
+
+:root {
+    --burgundy: #580f29;
+    --burgundy-light: #800020;
+    --emerald: #123d32;
+    --green: #21634e;
+    --gold: #c4a46b;
+    --ivory: #f7f3eb;
+    --white: #fffdf9;
+    --text: #252b27;
+    --muted: #756b60;
+    --border: #d9c8aa;
+    --danger: #a32035;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3, .logo {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Navigation */
+
+header {
+    background: var(--burgundy);
+    border-bottom: 2px solid var(--gold);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+}
+
+.logo {
+    color: var(--ivory);
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* Hero section */
+
+.hero {
+    text-align: center;
+    padding: 65px 0 45px;
+}
+
+.tag {
+    color: #89662e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.hero h1 {
+    color: var(--burgundy);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 em {
+    color: var(--emerald);
+    font-weight: normal;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 500px;
+    margin: auto;
+}
+
+.gold-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
+/* Cards */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(18, 61, 50, 0.05);
+}
+
+.card h2 {
+    color: var(--burgundy);
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.calculator {
+    max-width: 680px;
+    margin: 0 auto 24px;
+}
+
+/* Calculator form */
+
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    color: var(--emerald);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    background: var(--ivory);
+    color: var(--emerald);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    font-size: 17px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(33, 99, 78, 0.1);
+}
+
+button, .button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: var(--burgundy);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover, .button:hover {
+    background: var(--emerald);
+}
+
+/* Salary result */
+
+.result-card {
+    max-width: 680px;
+    margin: 0 auto 24px;
+    padding: 32px;
+    background: var(--emerald);
+    color: var(--ivory);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+}
+
+.result-card .tag {
+    color: var(--gold);
+}
+
+.net-salary {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 6vw, 48px);
+    color: var(--ivory);
+    margin: 12px 0 20px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(196, 164, 107, 0.3);
+}
+
+.result-card .button {
+    background: var(--ivory);
+    color: var(--emerald);
+}
+
+.result-card .button:hover {
+    background: var(--gold);
+}
+
+/* Tax rate cards */
+
+.rates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 680px;
+    margin: 0 auto 35px;
+}
+
+.rate-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 10px;
+    text-align: center;
+}
+
+.rate-card h3 {
+    color: var(--burgundy);
+    font-size: 32px;
+}
+
+.rate-card p {
+    color: var(--emerald);
+    font-size: 13px;
+}
+
+/* History table */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--emerald);
+    color: var(--ivory);
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: var(--ivory);
+}
+
+/* Validation and categories */
+
+.error {
+    color: var(--danger);
+    background: #fcebed;
+    border-left: 3px solid var(--danger);
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.category {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tax-free {
+    background: #e0f0e7;
+    color: #123d32;
+}
+
+.taxable {
+    background: #f3e6ce;
+    color: #580f29;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 25px 0 40px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--burgundy);
+    color: var(--ivory);
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 16px 0;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 40px 0 30px;
+    }
+
+    .card, .result-card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    .rates {
+        gap: 8px;
+    }
+
+    .rate-card {
+        padding: 16px 5px;
+    }
+
+    .rate-card h3 {
+        font-size: 25px;
+    }
+
+    .rate-card p {
+        font-size: 11px;
+    }
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #123D32;
+    color: #F7F3EB;
+    border: 1px solid #C4A46B;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 16px 0;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #580F29;
+}

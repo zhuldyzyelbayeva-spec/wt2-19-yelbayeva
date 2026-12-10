@@ -363,8 +363,13 @@ const routes = new Map([
 // Create HTTP server
 const server = http.createServer(async (req, res) => {
     const startTime = Date.now();
+    let url;
 
-    const url = new URL(req.url, 'http://localhost');
+try {
+    url = new URL(req.url, 'http://localhost');
+} catch {
+    url = new URL('http://localhost/invalid-url');
+}
     const pathname = url.pathname;
     const method = req.method;
     const isApi = pathname.startsWith('/api/');
@@ -418,13 +423,15 @@ const server = http.createServer(async (req, res) => {
         const handler = routes.get(`${method} ${pathname}`);
         return await handler(req, res);
     } catch (error) {
-        // 413 Payload Too Large
-        if (error.statusCode === 413) {
-            return sendHtml(res, 413, simplePage(
-                '413 — Payload Too Large',
-                '<p>Request body must not exceed 10 KB.</p>'
-            ));
-        }
+       // 413 Payload Too Large
+if (error.statusCode === 413) {
+    res.setHeader('Connection', 'close');
+
+    return sendHtml(res, 413, simplePage(
+        '413 — Payload Too Large',
+        '<p>Request body must not exceed 10 KB.</p>'
+    ));
+}
 
         // 500 Internal Server Error
         console.error(error);

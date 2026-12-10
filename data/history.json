@@ -1,5 +1,55 @@
 [
   {
+    "id": "69ab57c5-1ebc-4884-bc7e-0a723ff438b5",
+    "studentName": "Zhuldyz Yelbayeva",
+    "studentId": "253593",
+    "input": {
+      "grossSalary": 300000    
+    },
+    "result": {
+      "grossSalary": 300000,
+      "pension": 30000,
+      "medical": 6000,
+      "standardDeduction": 30000,
+      "taxableIncome": 234000,
+      "incomeTax": 23400,
+      "netSalary": 240600
+    },
+    "createdAt": "2026-12-10T19:14:33.364Z"
+  },
+  {
+    "id": "c80b60c9-f659-4a80-b745-82d123faa23b",
+    "input": {
+      "grossSalary": 300000
+    },
+    "result": {
+      "grossSalary": 300000,
+      "pension": 30000,
+      "medical": 6000,
+      "standardDeduction": 30000,
+      "taxableIncome": 234000,
+      "incomeTax": 23400,
+      "netSalary": 240600
+    },
+    "createdAt": "2026-12-10T18:59:08.712Z"
+  },
+  {
+    "id": "a2d1bd20-c59b-4c78-8bea-bb8fb019a067",
+    "input": {
+      "grossSalary": 300000
+    },
+    "result": {
+      "grossSalary": 300000,
+      "pension": 30000,
+      "medical": 6000,
+      "standardDeduction": 30000,
+      "taxableIncome": 234000,
+      "incomeTax": 23400,
+      "netSalary": 240600
+    },
+    "createdAt": "2026-12-10T18:55:56.769Z"
+  },
+  {
     "id": "fcd7ffbc-46b6-4d54-82f3-fe689acca70e",
     "input": {
       "grossSalary": 300000

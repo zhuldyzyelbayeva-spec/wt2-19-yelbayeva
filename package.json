@@ -1,0 +1,16 @@
+
+{
+  "name": "wt2-19-yelbayeva",
+  "version": "1.0.0",
+  "description": "Web Technologies 2 - Variant 19: Job Board and Internships",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Zhuldyz Yelbayeva",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {}
+}

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerHub | Salary Calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="container navbar">
+        <a href="/" class="logo">CareerHub<span>.</span></a>
+        <div class="nav-links">
+            <a href="/">Calculator</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">CAREER & FINANCE</span>
+        <h1>Know your worth.<br>
+            <em>Plan your future.</em>
+        </h1>
+        <p>Make informed career decisions with a clear
+            understanding of your earnings.</p>
+        <div class="gold-line"></div>
+    </section>
+
+    <section class="card calculator">
+        <span class="tag">01 — YOUR EARNINGS</span>
+        <h2>Salary Calculator</h2>
+        <p>Discover your monthly take-home pay.</p>
+
+        <form action="/calculate" method="POST">
+            <label for="grossSalary">
+                Gross Monthly Salary (KZT)
+            </label>
+
+            <input
+                type="number"
+                id="grossSalary"
+                name="grossSalary"
+                placeholder="e.g. 300000"
+                min="0"
+                max="100000000"
+                step="0.01"
+                value="{{GROSS_SALARY}}"
+                required
+            >
+
+            {{ERRORS}}
+
+            <button type="submit">
+                Calculate my salary &rarr;
+            </button>
+        </form>
+    </section>
+
+    {{RESULT}}
+
+    <section class="rates">
+        <div class="rate-card">
+            <h3>{{PENSION_RATE}}</h3>
+            <p>Pension</p>
+        </div>
+
+        <div class="rate-card">
+            <h3>{{MEDICAL_RATE}}</h3>
+            <p>Medical</p>
+        </div>
+
+        <div class="rate-card">
+            <h3>{{INCOME_TAX_RATE}}</h3>
+            <p>Income Tax</p>
+        </div>
+    </section>
+
+    <section class="card history">
+        <span class="tag">02 — YOUR ACTIVITY</span>
+        <h2>Calculation History</h2>
+        <p>Your 10 most recent calculations.</p>
+
+        <a href="/api/history.csv" class="download-btn">
+    Download CSV ↓
+</a>
+        
+        {{HISTORY}}
+    </section>
+
+    <p class="disclaimer">
+        This calculator uses a simplified educational tax model.
+        Results are estimates, not official payroll calculations.
+    </p>
+
+</main>
+
+<footer>
+    <h2>CareerHub.</h2>
+    <p>Zhuldyz Yelbayeva | Student ID: 253593</p>
+    <p>Web Technologies II — Variant 19</p>
+    <p>© 2026 CareerHub</p>
+</footer>
+
+</body>
+</html>

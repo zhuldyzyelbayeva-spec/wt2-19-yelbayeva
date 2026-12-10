@@ -1,0 +1,6 @@
+module.exports = {
+    PENSION_RATE: 0.10,
+    MEDICAL_RATE: 0.02,
+    INCOME_TAX_RATE: 0.10,
+    STANDARD_DEDUCTION: 30000
+};

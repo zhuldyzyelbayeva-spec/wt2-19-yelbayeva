@@ -2,50 +2,20 @@
 
 ## AI Tools Used
 
-- ChatGPT by OpenAI
-- Claude by Anthropic
-- Gemini by Google
+- ChatGPT (OpenAI)
+- Claude (Anthropic)
+- Gemini (Google)
 
 ## Purpose of AI Usage
 
-ChatGPT was used to assist with:
-
-- Understanding assignment requirements.
-- Planning the project structure.
-- Generating and improving JavaScript, HTML, and CSS code.
-- Implementing salary calculation and input validation.
-- Implementing JSON storage and HTTP routing.
-- Creating unit tests and bonus features.
-- Debugging and troubleshooting server issues.
-- Preparing project documentation.
-
-Claude and Gemini were used for additional project review,
-identifying potential issues, and checking assignment
-requirements before submission.
+AI tools were used as learning and development assistants to clarify assignment requirements, provide coding suggestions, assist with implementation, troubleshoot errors, and review the project.
 
 ## My Contribution
 
-I participated in the development process step by step.
+I worked on the project step by step, organized the project structure, integrated and modified suggested code, designed the user interface, tested the application, and managed the GitHub repository.
 
-My personal contributions included:
-
-- Setting up Node.js, Git, VS Code, and Postman.
-- Creating and organizing project files.
-- Selecting the website color palette and visual style.
-- Integrating and modifying AI-generated code.
-- Running automated tests and checking their results.
-- Testing API endpoints manually using Postman.
-- Checking validation errors and salary calculation results.
-- Testing CSV export and concurrent requests.
-- Creating screenshots for the documentation.
-- Managing Git branches, commits, pull requests, and tags.
-- Reviewing feedback and applying suggested corrections.
-
-I reviewed the implementation and worked on understanding
-the functionality of each module.
+I reviewed the code and verified the functionality of the application using automated tests, Postman, and the browser.
 
 ## Responsibility
 
-I take responsibility for the submitted project and its
-functionality. AI was used as a development, learning,
-debugging, and code review assistant throughout the assignment.
+AI tools supported my learning and development process. I reviewed the suggested solutions and take full responsibility for the submitted project and its functionality.

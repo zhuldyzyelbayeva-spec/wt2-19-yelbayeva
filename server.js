@@ -53,7 +53,7 @@ function getCategory(result) {
 // Generate history table
 function renderHistory(history) {
     if (history.length === 0) {
-        return '<p>No calculations yet.</p>';
+        return '<p id="history">No calculations yet.</p>';
     }
 
     const rows = history.map(record => `
@@ -68,7 +68,7 @@ function renderHistory(history) {
     `).join('');
 
     return `
-        <div class="table-wrapper">
+        <div class="table-wrapper" id="history">
             <table>
                 <thead>
                     <tr>
@@ -135,6 +135,7 @@ function renderResult(result) {
             </div>
 
             <a href="/" class="button">Calculate Again</a>
+            <a href="#history" class="history-link">Last 10 calculations</a>
         </section>
     `;
 }

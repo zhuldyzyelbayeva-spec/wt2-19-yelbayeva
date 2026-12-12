@@ -418,3 +418,17 @@ footer p {
 .download-btn:hover {
     background: #580F29;
 }
+
+.history-link {
+    display: block;
+    margin-top: 15px;
+    color: #C4A46A;
+    text-align: center;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.history-link:hover {
+    color: #F5F1E8;
+    text-decoration: underline;
+}

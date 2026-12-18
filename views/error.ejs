@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<section class="surface error-page">
+    <div class="error-code"><%= status %></div>
+    <h1><%= status === 404 ? 'Page not found.' : status === 400 ? 'Invalid request.' : status === 409 ? 'Conflict.' : status === 413 ? 'Request too large.' : 'Something went wrong.' %></h1>
+    <p><%= message %></p>
+    <% if (Object.keys(fields).length) { %><ul class="error-list"><% Object.entries(fields).forEach(([field, error]) => { %><li><strong><%= field %>:</strong> <%= error %></li><% }) %></ul><% } %>
+    <div class="actions"><a class="button" href="/">Back to home</a><a class="button secondary" href="/vacancies">Browse vacancies</a></div>
+</section>
+<%- include('partials/footer') %>

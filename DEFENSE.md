@@ -67,7 +67,7 @@ The browser blocks some invalid field values itself because it has required/minl
 | req.params vs req.query vs req.body? | params is a path value (req.params.id); query is after ? (req.query.q); body is submitted form or JSON data (req.body.title). |
 | send/json/render/redirect? | send sends a response, json sends JSON, render renders an EJS template, redirect tells the browser to request another URL. |
 | What is Post/Redirect/Get? | After a successful POST, return 303 and redirect to GET. Refreshing the page does not repeat the form submission. |
-| EJS escaped vs unescaped? | <%= ... %> escapes HTML, so user input is safe text. <%- ... %> prints raw HTML and is only used for trusted partials in this project. It prevents XSS when output is escaped. |
+| EJS escaped vs unescaped? | `<%= ... %>` escapes HTML, so user input is safe text. `<%- ... %>` prints raw HTML and is only used for trusted partials in this project. It prevents XSS when output is escaped. |
 | What is express.Router? | It groups related routes with a prefix and middleware, making app.js smaller and easier to maintain. |
 | Why split app.js and server.js? | app.js exports the Express app for Supertest. server.js starts listening only when running the server. |
 | Static vs dynamic website? | Static files are served as they are (CSS and client JS). Dynamic pages are rendered on the server from JSON data using EJS. |

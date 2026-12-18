@@ -1,21 +1,13 @@
 # AI Usage Declaration
 
-## AI Tools Used
+## Assignment 2
 
-- ChatGPT (OpenAI)
-- Claude (Anthropic)
-- Gemini (Google)
+**Tool:** ChatGPT (OpenAI).
 
-## Purpose of AI Usage
+ChatGPT was used to read the provided Assignment 2 requirements and domain variant, migrate the submitted A1 project to Express 5/EJS, generate the MVC/service/repository implementation, reusable middleware, vacancy seed data, responsive interface, documentation, defense notes, and automated tests. It also executed the tests, ran browser checks and captured the README screenshots, and prepared the Git commits.
 
-AI tools were used as learning and development assistants to clarify assignment requirements, provide coding suggestions, assist with implementation, troubleshoot errors, and review the project.
+The original A1 calculator, its configuration and its seven tests were retained unchanged. Existing A1 history and CSV helpers were reused. The AI-generated seed companies and jobs are fictional sample records.
 
-## My Contribution
+The generated implementation and test evidence are a starting point for the student's own review, understanding and defense. Before submitting, the student should run the project independently, review the code and commit history, verify the result, and be prepared to demonstrate and modify the implementation. No claim is made here that the student has already independently performed those steps.
 
-I worked on the project step by step, organized the project structure, integrated and modified suggested code, designed the user interface, tested the application, and managed the GitHub repository.
-
-I reviewed the code and verified the functionality of the application using automated tests, Postman, and the browser.
-
-## Responsibility
-
-AI tools supported my learning and development process. I reviewed the suggested solutions and take full responsibility for the submitted project and its functionality.
+The A1 usage declaration remains available in the prior Git history at `a1-final`.

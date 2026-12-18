@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="page-heading"><p class="eyebrow">SALARY PLANNING</p><h1>Know your take-home pay.</h1><p>Estimate your net monthly salary with the original A1 educational calculator.</p></section>
+<div class="detail-grid">
+    <form class="surface calculator-form" method="post" action="/calculator">
+        <h2>Gross monthly salary</h2>
+        <% if (message) { %><div class="notice error-notice" role="alert"><%= message %></div><% } %>
+        <div class="field"><label for="grossSalary">Salary before deductions (KZT)</label><input type="number" id="grossSalary" name="grossSalary" min="0" max="100000000" step="0.01" required value="<%= grossSalary %>" placeholder="300000" <%= errors.grossSalary ? 'aria-invalid=true' : '' %> aria-describedby="salary-error"><span class="field-error" id="salary-error"><%= errors.grossSalary || '' %></span></div>
+        <button class="button" type="submit">Calculate salary</button>
+        <p class="muted">Simplified educational model; not current tax advice.</p>
+    </form>
+    <section class="surface salary-result" aria-live="polite">
+        <h2>Calculation result</h2>
+        <% if (result) { %><p class="large-salary"><%= money(result.netSalary) %></p><p class="muted">Estimated net salary per month</p><dl class="metadata">
+            <% const labels = {grossSalary:'Gross salary',pension:'Pension (10%)',medical:'Medical (2%)',standardDeduction:'Standard deduction',taxableIncome:'Taxable income',incomeTax:'Income tax (10%)'}; Object.entries(labels).forEach(([key, label]) => { %>
+                <dt><%= label %></dt><dd><%= money(result[key]) %></dd>
+            <% }); %>
+        </dl><% } else { %><p class="muted">Enter your gross salary to view the breakdown.</p><% } %>
+    </section>
+</div>
+<section class="home-section surface history-section"><div class="heading-row"><h2>Recent calculations</h2><a class="button secondary" href="/api/history.csv">Export CSV</a></div>
+    <% if (!history.length) { %><p class="muted">No calculations to display.</p><% } else { %>
+    <div class="table-wrap"><table><thead><tr><th>Gross salary</th><th>Income tax</th><th>Net salary</th><th>Date</th></tr></thead><tbody><% history.forEach(record => { %><tr><td><%= money(record.input.grossSalary) %></td><td><%= money(record.result.incomeTax) %></td><td><%= money(record.result.netSalary) %></td><td><%= record.createdAt.slice(0, 10) %></td></tr><% }) %></tbody></table></div>
+    <% } %>
+</section>
+<%- include('partials/footer') %>

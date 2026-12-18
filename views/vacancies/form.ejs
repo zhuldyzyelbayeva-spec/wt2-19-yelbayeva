@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<a href="/vacancies" class="back-link">All vacancies</a>
+<section class="page-heading"><p class="eyebrow">VACANCY MANAGEMENT</p><h1><%= title %>.</h1><p><%= mode === 'edit' ? 'Update the vacancy details below.' : 'Add an opportunity to the job board.' %></p></section>
+<form class="surface vacancy-form" method="post" action="<%= action %>">
+    <% if (message) { %><div class="notice error-notice" role="alert"><strong><%= message %></strong><p>Review the highlighted fields and try again.</p></div><% } %>
+    <div class="form-grid">
+        <% const textFields = [{key:'title',label:'Job title',placeholder:'e.g. Software Engineering Intern'},{key:'company',label:'Company',placeholder:'e.g. Qadam Digital'},{key:'city',label:'City',placeholder:'e.g. Astana'}]; %>
+        <% textFields.forEach(field => { %>
+            <div class="field <%= field.key === 'title' ? 'full-width' : '' %>"><label for="<%= field.key %>"><%= field.label %></label><input id="<%= field.key %>" name="<%= field.key %>" value="<%= values[field.key] %>" placeholder="<%= field.placeholder %>" type="text" required minlength="<%= schema[field.key].min %>" maxlength="<%= schema[field.key].max %>" <%= errors[field.key] ? 'aria-invalid=true' : '' %> aria-describedby="<%= field.key %>-error"><span class="field-error" id="<%= field.key %>-error"><%= errors[field.key] || '' %></span></div>
+        <% }) %>
+        <div class="field"><label for="employment">Employment type</label><select id="employment" name="employment" required aria-describedby="employment-error" <%= errors.employment ? 'aria-invalid=true' : '' %>><option value="">Choose employment type</option><% employments.forEach(type => { %><option value="<%= type %>" <%= values.employment === type ? 'selected' : '' %>><%= type %></option><% }) %></select><span class="field-error" id="employment-error"><%= errors.employment || '' %></span></div>
+        <div class="field"><label for="remote">Remote work</label><select id="remote" name="remote" required aria-describedby="remote-error" <%= errors.remote ? 'aria-invalid=true' : '' %>><option value="">Choose work arrangement</option><option value="false" <%= String(values.remote) === 'false' ? 'selected' : '' %>>No — On-site</option><option value="true" <%= String(values.remote) === 'true' ? 'selected' : '' %>>Yes — Remote</option></select><span class="field-error" id="remote-error"><%= errors.remote || '' %></span></div>
+        <% [{ key:'salaryFrom',label:'Minimum salary (KZT)' },{key:'salaryTo',label:'Maximum salary (KZT)'}].forEach(field => { %>
+        <div class="field"><label for="<%= field.key %>"><%= field.label %></label><input id="<%= field.key %>" name="<%= field.key %>" value="<%= values[field.key] %>" type="number" step="1" min="<%= schema[field.key].min %>" max="<%= schema[field.key].max %>" placeholder="150000" required aria-describedby="<%= field.key %>-error" <%= errors[field.key] ? 'aria-invalid=true' : '' %>><span class="field-error" id="<%= field.key %>-error"><%= errors[field.key] || '' %></span></div>
+        <% }) %>
+        <div class="field full-width"><label for="deadline">Application deadline</label><input id="deadline" type="date" name="deadline" min="<%= minDeadline %>" value="<%= values.deadline %>" required aria-describedby="deadline-error" <%= errors.deadline ? 'aria-invalid=true' : '' %>><span class="field-error" id="deadline-error"><%= errors.deadline || '' %></span></div>
+    </div>
+    <div class="actions form-actions"><button type="submit" class="button"><%= mode === 'edit' ? 'Save changes' : 'Create vacancy' %></button><a class="button secondary" href="/vacancies">Cancel</a></div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<a class="back-link" href="/vacancies">All vacancies</a>
+<% if (message) { %><div class="notice success" role="status"><%= message %></div><% } %>
+<section class="detail-hero">
+    <div><p class="eyebrow">VACANCY DETAILS</p><h1><%= item.title %></h1><p><%= item.company %> · <%= item.city %></p></div>
+    <span class="chip"><%= item.employment %></span>
+</section>
+<div class="detail-grid">
+    <section class="surface details">
+        <h2>Overview</h2>
+        <dl class="metadata">
+            <dt>Company</dt><dd><%= item.company %></dd>
+            <dt>City</dt><dd><%= item.city %></dd>
+            <dt>Employment</dt><dd><%= item.employment %></dd>
+            <dt>Work arrangement</dt><dd><%= item.remote ? 'Remote' : 'On-site' %></dd>
+            <dt>Application deadline</dt><dd><%= item.deadline %></dd>
+            <dt>Created</dt><dd><%= item.createdAt %></dd>
+            <dt>Last updated</dt><dd><%= item.updatedAt %></dd>
+            <dt>Vacancy ID</dt><dd class="wrap-text"><%= item.id %></dd>
+        </dl>
+    </section>
+    <aside class="surface detail-side">
+        <h2>Monthly gross salary</h2>
+        <p class="large-salary"><%= money(item.salaryFrom) %> –<br><%= money(item.salaryTo) %></p>
+        <a class="button secondary" href="/calculator?grossSalary=<%= item.salaryFrom %>">Estimate take-home salary</a>
+        <hr>
+        <div class="actions"><a class="button" href="/vacancies/<%= item.id %>/edit">Edit vacancy</a>
+            <form method="post" action="/vacancies/<%= item.id %>/delete" data-confirm="Delete this vacancy? This cannot be undone."><button type="submit" class="button danger">Delete</button></form>
+        </div>
+    </aside>
+</div>
+<%- include('../partials/footer') %>

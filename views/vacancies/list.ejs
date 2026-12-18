@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<section class="page-heading heading-row">
+    <div><p class="eyebrow">EXPLORE OPPORTUNITIES</p><h1>Find your next role.</h1><p>Browse jobs and internships across Kazakhstan.</p></div>
+    <a class="button" href="/vacancies/new">+ New vacancy</a>
+</section>
+<% if (message) { %><div class="notice success" role="status"><%= message %></div><% } %>
+<form method="get" action="/vacancies" class="surface filter-panel">
+    <div class="filters">
+        <div class="field search-field"><label for="q">Search</label><input id="q" name="q" type="search" maxlength="200" placeholder="Job title, company or city" value="<%= options.q %>"></div>
+        <div class="field"><label for="employment">Employment</label><select id="employment" name="employment"><option value="">All types</option><% employments.forEach(type => { %><option value="<%= type %>" <%= options.employment === type ? 'selected' : '' %>><%= type %></option><% }) %></select></div>
+        <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><% const labels = {title:'Job title',company:'Company',salaryFrom:'Minimum salary',deadline:'Deadline',createdAt:'Date added'}; sortFields.forEach(field => { %><option value="<%= field %>" <%= options.sort === field ? 'selected' : '' %>><%= labels[field] %></option><% }) %></select></div>
+        <div class="field"><label for="order">Order</label><select id="order" name="order"><option value="asc" <%= options.order === 'asc' ? 'selected' : '' %>>Ascending</option><option value="desc" <%= options.order === 'desc' ? 'selected' : '' %>>Descending</option></select></div>
+        <div class="field"><label for="limit">Per page</label><input id="limit" name="limit" type="number" min="1" max="100" value="<%= options.limit %>"></div>
+    </div>
+    <div class="actions"><button class="button" type="submit">Apply filters</button><a class="text-link" href="/vacancies">Reset filters</a></div>
+</form>
+<div class="results-heading"><h2><%= total %> <%= total === 1 ? 'vacancy' : 'vacancies' %> found</h2><span class="muted">Page <%= options.page %> of <%= pages %></span></div>
+<% if (!pageItems.length) { %>
+<div class="surface empty"><h2>No vacancies on this page</h2><p>Try changing your filters or returning to the first page.</p><a class="button secondary" href="/vacancies">View all vacancies</a></div>
+<% } else { %>
+<div class="vacancy-grid">
+<% pageItems.forEach(item => { %>
+<article class="vacancy-card">
+    <div class="card-top"><div class="company-logo"><%= item.company.slice(0, 1).toUpperCase() %></div><div class="company-name"><%= item.company %><span><%= item.city %> · <%= item.remote ? 'Remote' : 'On-site' %></span></div><span class="chip"><%= item.employment %></span></div>
+    <h3><a href="/vacancies/<%= item.id %>"><%= item.title %></a></h3>
+    <p class="salary"><%= money(item.salaryFrom) %> – <%= money(item.salaryTo) %><span> / month</span></p>
+    <div class="card-bottom"><span>Apply by <%= item.deadline %></span><a class="text-link" href="/vacancies/<%= item.id %>">View details</a></div>
+</article>
+<% }) %>
+</div>
+<% } %>
+<nav class="pagination" aria-label="Pagination">
+    <% if (previous) { %><a class="button secondary" href="<%= previous %>">Previous</a><% } else { %><span class="button disabled">Previous</span><% } %>
+    <span>Page <%= options.page %> / <%= pages %></span>
+    <% if (next) { %><a class="button secondary" href="<%= next %>">Next</a><% } else { %><span class="button disabled">Next</span><% } %>
+</nav>
+<%- include('../partials/footer') %>

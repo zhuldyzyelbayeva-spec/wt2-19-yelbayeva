@@ -24,7 +24,7 @@ function errorHandler(err, req, res, next) {
             ...res.locals.form, errors: fields, message
         });
     }
-    if (status === 400 && res.locals.calculatorForm) {
+    if (status === 400 && res.locals.calculatorForm !== undefined) {
         return res.status(status).render('calculator', {
             title: 'Salary calculator', grossSalary: res.locals.calculatorForm,
             errors: fields, result: null, history: [], message

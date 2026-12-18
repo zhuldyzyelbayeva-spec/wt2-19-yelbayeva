@@ -221,3 +221,17 @@ test('Malformed JSON receives 400, server failures receive generic 500 with no s
         await fs.rename(fixture + '.bak', fixture);
     }
 });
+
+test('Central handler preserves 409 Conflict for JSON and HTML', async () => {
+    const miniApp = express();
+    miniApp.get(['/api/conflict', '/conflict'], (req, res, next) => {
+        const DomainError = require('../services/domain-error');
+        next(new DomainError('Conflict', 'This operation conflicts with the current state.'));
+    });
+    miniApp.set('view engine', 'ejs');
+    miniApp.set('views', path.join(__dirname, '../views'));
+    miniApp.use(require('../middlewares/error-handler'));
+    const json = await request(miniApp).get('/api/conflict').expect(409);
+    assert.equal(json.body.error, 'Conflict');
+    await request(miniApp).get('/conflict').expect(409).expect('Content-Type', /html/);
+});

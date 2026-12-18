@@ -15,7 +15,7 @@ function calculate(input) {
 async function calculateAndSave(input) {
     const calculation = calculate(input);
     const record = await repository.addHistory(calculation.input, calculation.result);
-    return { ...calculation.result, id: record.id, calculatedAt: record.createdAt };
+    return { ...calculation, calculatedAt: record.createdAt };
 }
 
 async function history(limit = 10) {

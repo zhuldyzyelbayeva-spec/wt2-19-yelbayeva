@@ -1,5 +1,5 @@
 <%- include('../partials/header') %>
-<a href="/vacancies" class="back-link">← All vacancies</a>
+<a href="/vacancies" class="back-link">All vacancies</a>
 <section class="page-heading"><p class="eyebrow">VACANCY MANAGEMENT</p><h1><%= title %>.</h1><p><%= mode === 'edit' ? 'Update the vacancy details below.' : 'Add an opportunity to the job board.' %></p></section>
 <form class="surface vacancy-form" method="post" action="<%= action %>">
     <% if (message) { %><div class="notice error-notice" role="alert"><strong><%= message %></strong><p>Review the highlighted fields and try again.</p></div><% } %>

@@ -12,7 +12,7 @@ function errorHandler(err, req, res, next) {
         : err.message;
     const fields = status === 500 ? {} : (err.fields || {});
 
-    if (req.path === '/api' || req.path.startsWith('/api/')) {
+    if (req.path.toLowerCase() === '/api' || req.path.toLowerCase().startsWith('/api/')) {
         return res.status(status).json({
             error: names[status], message,
             ...(Object.keys(fields).length ? { fields } : {})

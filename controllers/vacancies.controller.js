@@ -2,7 +2,7 @@ const service = require('../services/vacancies.service');
 const { EMPLOYMENTS, vacancySchema, tomorrow } = require('../services/vacancy-schema');
 
 function isApi(req) {
-    return req.baseUrl === '/api';
+    return req.baseUrl.toLowerCase() === '/api';
 }
 
 function formData(item, mode, raw = item) {
@@ -39,7 +39,7 @@ async function list(req, res) {
     const messages = { deleted: 'Vacancy deleted.' };
     res.render('vacancies/list', {
         title: 'Find vacancies', ...result, employments: EMPLOYMENTS,
-        sortFields: service.SORT_FIELDS, message: messages[req.query.msg] || '',
+        sortFields: service.SORT_FIELDS, message: typeof req.query.msg === 'string' && Object.hasOwn(messages, req.query.msg) ? messages[req.query.msg] : '',
         previous: options.page > 1 ? pageLink(options.page - 1) : null,
         next: options.page < result.pages ? pageLink(options.page + 1) : null
     });
@@ -49,7 +49,7 @@ function show(req, res) {
     if (isApi(req)) return res.json(req.item);
     const messages = { created: 'Vacancy created.', updated: 'Vacancy updated.' };
     res.render('vacancies/show', {
-        title: req.item.title, item: req.item, message: messages[req.query.msg] || ''
+        title: req.item.title, item: req.item, message: typeof req.query.msg === 'string' && Object.hasOwn(messages, req.query.msg) ? messages[req.query.msg] : ''
     });
 }
 

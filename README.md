@@ -1,6 +1,7 @@
 # CareerHub — Job Board and Internships
 
-**Zhuldyz Yelbayeva** · Student ID **253593** · SE-2522  
+**Zhuldyz Yelbayeva** · Student ID **253593** · SE-2522
+
 Web Technologies II · Astana IT University · Assignment 2 · Variant 19
 
 CareerHub is a server-rendered job board for managing job and internship vacancies and estimating monthly take-home salary. Assignment 2 migrates the A1 project to Express 5 and EJS using MVC with a separate service layer and a JSON repository. The listings are fictional educational seed data, not live job offers.

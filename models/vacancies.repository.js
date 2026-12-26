@@ -46,10 +46,10 @@ async function save(id, item, updating) {
         await client.query('BEGIN');
         const companyId = await companies.findOrCreate(client, item.company);
         const values = [id, companyId, item.title, item.city, item.employment, item.salaryFrom,
-            item.salaryTo, item.currency || 'KZT', item.remote, item.deadline];
+            item.salaryTo, item.currency ?? (updating ? null : 'KZT'), item.remote, item.deadline];
         const sql = updating
             ? `UPDATE vacancies SET company_id=$2, title=$3, city=$4, employment=$5,
-                salary_from=$6, salary_to=$7, currency=$8, remote=$9, deadline=$10,
+                salary_from=$6, salary_to=$7, currency=COALESCE($8, currency), remote=$9, deadline=$10,
                 updated_at=now() WHERE id=$1 RETURNING id`
             : `INSERT INTO vacancies (id, company_id, title, city, employment, salary_from,
                 salary_to, currency, remote, deadline) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`;

@@ -84,6 +84,42 @@ if (!url) {
         await request(app).delete('/api/vacancies/'+disposable.body.id).expect(204);
         await request(app).get('/api/vacancies/'+disposable.body.id).expect(404);
     });
+    test('PUT without currency preserves EUR and explicit currency change still works', async () => {
+        const input = {...sample(), title: 'Currency regression ' + Date.now(), currency: 'EUR', salaryFrom: 1000, salaryTo: 1500};
+        const created = await request(app).post('/api/vacancies').send(input).expect(201);
+        const route = '/api/vacancies/' + created.body.id;
+        const { currency, ...withoutCurrency } = input;
+        try {
+            const updated = await request(app).put(route).send(withoutCurrency).expect(200);
+            assert.equal(updated.body.currency, 'EUR');
+            assert.equal(updated.body.salaryFrom, 1000);
+            assert.equal((await request(app).get(route).expect(200)).body.currency, 'EUR');
+            const explicit = await request(app).put(route).send({...withoutCurrency, currency:'KZT'}).expect(200);
+            assert.equal(explicit.body.currency, 'KZT');
+        } finally { await request(app).delete(route).expect(204); }
+    });
+    test('Null character search and body return 400, not 500', async () => {
+        const response = await request(app).get('/api/vacancies?q=%00').expect(400);
+        assert.equal(response.body.error, 'ValidationError');
+        assert.equal((await request(app).post('/api/vacancies').send({...sample(),title:'bad\0title'}).expect(400)).body.error, 'ValidationError');
+    });
+    test('New applications cannot be created as accepted, rejected or withdrawn', async () => {
+        const input = {...sample(),title:'Status regression '+Date.now()};
+        const created = await request(app).post('/api/vacancies').send(input).expect(201);
+        const id = created.body.id;
+        const route = '/api/vacancies/'+id+'/applications';
+        try {
+            for (const status of ['accepted','rejected','withdrawn']) {
+                await request(app).post(route).send({candidateEmail:'status@example.com',status}).expect(400);
+            }
+            assert.equal((await request(app).get('/api/vacancies/'+id).expect(200)).body.applicationCount,0);
+            const pending = await request(app).post(route).send({candidateEmail:'status@example.com',status:'pending'}).expect(201);
+            assert.equal(pending.body.status,'pending');
+        } finally {
+            await pool.query('DELETE FROM applications WHERE vacancy_id=$1',[id]);
+            await request(app).delete('/api/vacancies/'+id).expect(204);
+        }
+    });
     test('Report aggregation and date range validation', async () => {
         const report = await request(app).get('/api/reports/applications-by-company').expect(200);
         assert.ok(report.body.some(x => x.applicationCount >= 2));

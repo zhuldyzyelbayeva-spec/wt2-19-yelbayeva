@@ -7,6 +7,7 @@ const vacancySchema = {
     employment: { type: 'enum', required: true, values: EMPLOYMENTS },
     salaryFrom: { type: 'integer', required: true, min: 0, max: 100000000 },
     salaryTo: { type: 'integer', required: true, min: 0, max: 100000000 },
+    currency: { type: 'enum', values: ['KZT', 'EUR'] },
     remote: { type: 'boolean', required: true },
     deadline: { type: 'date', required: true }
 };

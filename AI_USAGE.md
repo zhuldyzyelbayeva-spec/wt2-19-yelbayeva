@@ -11,3 +11,7 @@ The original A1 calculator, its configuration and its seven tests were retained 
 The generated implementation and test evidence are a starting point for the student's own review, understanding and defense. Before submitting, the student should run the project independently, review the code and commit history, verify the result, and be prepared to demonstrate and modify the implementation. No claim is made here that the student has already independently performed those steps.
 
 The A1 usage declaration remains available in the prior Git history at `a1-final`.
+
+## Assignment 3
+
+ChatGPT assisted with the PostgreSQL schema and seeds, parameterized repositories, API routes, transaction, report, external API clients, Postman collection, automated tests, and documentation. The archived A2 project was used as the baseline. The student should personally review the implementation, run it and prepare for the defense. The sample records are fictional; live upstream results are not fabricated.

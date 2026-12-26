@@ -1,6 +1,6 @@
 # CareerHub — Assignment 3
 
-**Student:** Zhuldyz Yelbayeva, SE-2522  
+**Student:** Zhuldyz Yelbayeva, SE-2522
 **Variant 19:** Job Board and Internships
 
 CareerHub is a job board with vacancies, companies, candidate applications and the original net salary calculator. A3 replaces the A2 vacancy JSON repository with PostgreSQL. The A1 calculator and its independent history remain unchanged.

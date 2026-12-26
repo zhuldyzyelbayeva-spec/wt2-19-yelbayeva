@@ -62,7 +62,7 @@
             "url": "{{baseUrl}}/api/vacancies",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Postman Developer {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"currency\": \"KZT\",\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
+              "raw": "{\n  \"title\": \"Postman Developer {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"currency\": \"EUR\",\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -128,7 +128,7 @@
             "url": "{{baseUrl}}/api/vacancies",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Postman Developer {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"currency\": \"KZT\",\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
+              "raw": "{\n  \"title\": \"Postman Developer {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"currency\": \"EUR\",\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -162,7 +162,7 @@
             "url": "{{baseUrl}}/api/vacancies/{{createdId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Updated {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"currency\": \"KZT\",\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
+              "raw": "{\n  \"title\": \"Updated {{runId}}\",\n  \"company\": \"Postman Demo Studio\",\n  \"city\": \"Astana\",\n  \"employment\": \"internship\",\n  \"salaryFrom\": 100000,\n  \"salaryTo\": 180000,\n  \"remote\": true,\n  \"deadline\": \"{{deadline}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -178,7 +178,8 @@
                 "exec": [
                   "pm.test('Status 200', () => pm.response.to.have.status(200));",
                   "pm.test('Response shape', () => { const b=pm.response.json(); pm.expect(b.id).to.be.a('string'); pm.expect(b.title).to.be.a('string'); });",
-                  "pm.test('Title updated', () => pm.expect(pm.response.json().title).to.include('Updated'));"
+                  "pm.test('Title updated', () => pm.expect(pm.response.json().title).to.include('Updated'));",
+                  "pm.test('Existing EUR currency preserved', () => pm.expect(pm.response.json().currency).to.eql('EUR'));"
                 ]
               }
             }
@@ -279,6 +280,26 @@
           ]
         },
         {
+          "name": "Reject null character in search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/vacancies?q=%00"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response shape', () => { const b=pm.response.json(); pm.expect(b.error).to.be.a('string'); pm.expect(b.message).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Create vacancy for transaction",
           "request": {
             "method": "POST",
@@ -308,6 +329,40 @@
                   "pm.test('Status 201', () => pm.response.to.have.status(201));",
                   "pm.test('Response shape', () => { const b=pm.response.json(); pm.expect(b.id).to.be.a('string'); pm.expect(b.title).to.be.a('string'); });",
                   "pm.collectionVariables.set('createdId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject accepted status on create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/vacancies/{{createdId}}/applications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateEmail\": \"candidate@example.com\",\n  \"status\": \"accepted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response shape', () => { const b=pm.response.json(); pm.expect(b.error).to.eql('ValidationError'); pm.expect(b.message).to.be.a('string'); });"
                 ]
               }
             }

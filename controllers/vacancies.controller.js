@@ -29,8 +29,7 @@ function prepareForm(mode) {
 async function list(req, res) {
     const result = await service.list(req.query);
     if (isApi(req)) {
-        return res.json(req.query.page !== undefined || req.query.limit !== undefined
-            ? result.pageItems : result.items);
+        return res.json({ data: result.pageItems, meta: { page: result.options.page, limit: result.options.limit, total: result.total } });
     }
     const { options } = result;
     function pageLink(page) {
@@ -63,16 +62,19 @@ function editForm(req, res) {
 
 async function create(req, res) {
     const item = await service.create(req.validated);
+    if (isApi(req)) return res.location('/api/vacancies/' + item.id).status(201).json(item);
     res.redirect(303, '/vacancies/' + item.id + '?msg=created');
 }
 
 async function update(req, res) {
     const item = await service.update(req.item.id, req.validated);
+    if (isApi(req)) return res.json(item);
     res.redirect(303, '/vacancies/' + item.id + '?msg=updated');
 }
 
 async function remove(req, res) {
     await service.remove(req.item.id);
+    if (isApi(req)) return res.sendStatus(204);
     res.redirect(303, '/vacancies?msg=deleted');
 }
 

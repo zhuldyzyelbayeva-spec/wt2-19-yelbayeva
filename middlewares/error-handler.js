@@ -1,12 +1,21 @@
-const kinds = { ValidationError: 400, NotFound: 404, Conflict: 409 };
-const names = { 400: 'ValidationError', 404: 'NotFound', 409: 'Conflict', 413: 'PayloadTooLarge', 500: 'InternalServerError' };
+const kinds = { ValidationError: 400, NotFound: 404, Conflict: 409, BadGateway: 502, GatewayTimeout: 504 };
+const names = { 400: 'ValidationError', 404: 'NotFound', 409: 'Conflict', 413: 'PayloadTooLarge', 500: 'InternalServerError', 502: 'BadGateway', 504: 'GatewayTimeout' };
 
 function errorHandler(err, req, res, next) {
     if (res.headersSent) return next(err);
-    const supplied = kinds[err.kind] || err.status || err.statusCode;
-    const status = [400, 404, 409, 413].includes(supplied) ? supplied : 500;
+    const dbErrors = {
+        '23505': [409, 'A record with these values already exists.'],
+        '23001': [409, 'Related records prevent this operation.'],
+        '23503': [req.method === 'DELETE' || req.path.endsWith('/delete') ? 409 : 400, 'Related records prevent this operation.'],
+        '23514': [400, 'A database constraint was violated.'],
+        '22P02': [400, 'Invalid identifier or value.']
+    };
+    const mapped = dbErrors[err.code];
+    if (mapped) console.error('Database:', err.code, err.message);
+    const supplied = mapped ? mapped[0] : kinds[err.kind] || err.status || err.statusCode;
+    const status = [400, 404, 409, 413, 502, 504].includes(supplied) ? supplied : 500;
     if (status === 500) console.error(err.stack || err);
-    const message = status === 500 ? 'Something went wrong. Please try again later.'
+    const message = mapped ? mapped[1] : status === 500 ? 'Something went wrong. Please try again later.'
         : status === 413 ? 'The submitted request is too large.'
         : err.type === 'entity.parse.failed' ? 'The request body contains invalid JSON.'
         : err.message;

@@ -18,9 +18,9 @@ app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 app.use(logger);
-app.locals.money = value => Number(value).toLocaleString('en-US', {
+app.locals.money = (value, currency = 'KZT') => Number(value).toLocaleString('en-US', {
     maximumFractionDigits: 2
-}) + ' ₸';
+}) + (currency === 'EUR' ? ' €' : ' ₸');
 app.use('/', pagesRoutes);
 app.use('/vacancies', vacanciesRoutes);
 app.use('/api', apiRoutes);

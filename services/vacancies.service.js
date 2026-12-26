@@ -32,6 +32,8 @@ function parseListQuery(query) {
     if (query.q !== undefined) {
         if (typeof query.q !== 'string' || query.q.length > 200) {
             fields.q = 'Search must be text of at most 200 characters.';
+        } else if (query.q.includes('\0')) {
+            fields.q = 'Search cannot contain a null character.';
         } else q = query.q.trim();
     }
     const employment = choice('employment', EMPLOYMENTS, '');
@@ -41,7 +43,7 @@ function parseListQuery(query) {
     if (query.sort === '') fields.sort = 'Choose a sort field.';
     if (query.order === '') fields.order = 'Choose a sort order.';
     const page = positiveInteger('page', 1, 1000000);
-    const limit = positiveInteger('limit', 6, 100);
+    const limit = positiveInteger('limit', 6, 50);
     if (Object.keys(fields).length) {
         throw new DomainError('ValidationError', 'Invalid list query.', fields);
     }
@@ -50,23 +52,9 @@ function parseListQuery(query) {
 
 async function list(query = {}) {
     const options = parseListQuery(query);
-    const needle = options.q.toLowerCase();
-    const items = (await repository.findAll()).filter(item =>
-        (!needle || [item.title, item.company, item.city].some(
-            field => field.toLowerCase().includes(needle)
-        )) && (!options.employment || item.employment === options.employment)
-    );
-    items.sort((a, b) => {
-        const first = a[options.sort];
-        const second = b[options.sort];
-        const result = typeof first === 'number'
-            ? first - second : first.localeCompare(second);
-        return options.order === 'asc' ? result : -result;
-    });
-    const total = items.length;
+    const { items, total } = await repository.findAll(options);
     const pages = Math.max(1, Math.ceil(total / options.limit));
-    const offset = (options.page - 1) * options.limit;
-    return { items, pageItems: items.slice(offset, offset + options.limit), total, pages, options };
+    return { items, pageItems: items, total, pages, options };
 }
 
 function requireItem(item) {

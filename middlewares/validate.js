@@ -24,6 +24,7 @@ function validate(schema) {
             switch (rule.type) {
             case 'string':
                 if (typeof value !== 'string') errors[field] = 'Enter text.';
+                else if (value.includes('\0')) errors[field] = 'Text cannot contain a null character.';
                 break;
             case 'number':
             case 'integer':

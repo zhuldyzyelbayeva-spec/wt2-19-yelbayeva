@@ -11,3 +11,9 @@ The original A1 calculator, its configuration and its seven tests were retained 
 The generated implementation and test evidence are a starting point for the student's own review, understanding and defense. Before submitting, the student should run the project independently, review the code and commit history, verify the result, and be prepared to demonstrate and modify the implementation. No claim is made here that the student has already independently performed those steps.
 
 The A1 usage declaration remains available in the prior Git history at `a1-final`.
+
+## Assignment 3
+
+ChatGPT generated the A3 implementation based on the archived A2 project, including the PostgreSQL schema and seed data, parameterized repositories, API routes, transaction, report, external API clients, Postman collection, automated tests, documentation, and Git commits. ChatGPT also ran the automated tests and the Newman collection in its own test environment. Following a separate review supplied by the student, ChatGPT implemented and tested the currency preservation, invalid text handling, and initial application status fixes.
+
+The student provided the assignment and shared two rounds of review feedback, which guided the corrections. The Git history retains the actual authorship of the generated commits. The sample records are fictional; live upstream results are not fabricated.

@@ -186,7 +186,3 @@ TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/careerhub_t
 ```
 
 PowerShell: set `$env:TEST_DATABASE_URL="postgresql://postgres:your_password@localhost:5432/careerhub_test"`, then `npm test`. The integration suite runs schema/seed and tests CRUD, SQL injection, transaction rollback, report, mock upstream status handling/cache and A2 pages. The regression tests specifically cover preserving EUR on PUT, rejecting null characters with HTTP 400, and blocking non-pending initial statuses. The calculator unit tests also run. Without TEST_DATABASE_URL, database integration tests are explicitly skipped.
-
-## Submission (Git)
-
-The supplied Git bundle contains branch a3 and its commit history. Import it into the existing repository with `git fetch /path/to/careerhub-a3.bundle a3:a3` if the local branch does not exist, then `git switch a3`. Push the branch to your own GitHub repository, open a pull request from a3 into main, and merge it. After GitHub merges the pull request, run `git switch main`, `git pull --ff-only origin main`, `git tag a3-final` and `git push origin a3-final`. Do not create the final tag before verifying the merge. The supplied local bundle alone is not evidence of a GitHub pull request.

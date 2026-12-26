@@ -9,3 +9,11 @@ Tested on Node.js 24 and a local PostgreSQL 19 beta instance in an isolated test
 - External client failure and cache behavior were tested with mocked upstream responses. Independent real requests to both ExchangeRate-API and Arbeitnow also succeeded during the verification session.
 
 The student should repeat the checks against their own PostgreSQL database before submitting. Live upstream results and network timing can change.
+
+## Postman collection verification
+
+The complete collection ran against two local application processes using Newman:
+- 24 requests, 50 assertions, 0 failures.
+- Both external APIs returned live 200 responses.
+- First exchange conversion: 3523 ms; repeated cached conversion: 2 ms in this run.
+- Wrong upstream base URL on port 3001 returned 502 as expected.

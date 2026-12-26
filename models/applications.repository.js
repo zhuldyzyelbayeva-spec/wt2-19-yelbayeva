@@ -1,10 +1,13 @@
 const pool = require('../db/pool');
 const DomainError = require('../services/domain-error');
 
-async function list(id) {
+async function list(id, status = null) {
     const { rows } = await pool.query(`SELECT id, vacancy_id AS "vacancyId",
         candidate_email AS "candidateEmail", status, created_at AS "createdAt"
-        FROM applications WHERE vacancy_id=$1 ORDER BY created_at, id`, [id]);
+        FROM applications
+        WHERE vacancy_id=$1
+        AND ($2::text IS NULL OR status=$2)
+        ORDER BY created_at, id`, [id, status]);
     return rows;
 }
 

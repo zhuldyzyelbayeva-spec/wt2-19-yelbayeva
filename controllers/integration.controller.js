@@ -6,7 +6,7 @@ const DomainError = require('../services/domain-error');
 
 const applicationSchema = {
     candidateEmail: { type: 'string', required: true, min: 3, max: 254 },
-    status: { type: 'enum', values: ['pending', 'accepted', 'rejected', 'withdrawn'] }
+    status: { type: 'enum', values: ['pending'] }
 };
 
 function validDate(value) {
@@ -18,7 +18,7 @@ async function listApplications(req, res) { res.json(await applications.list(req
 async function createApplication(req, res) {
     const email = req.validated.candidateEmail.toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new DomainError('ValidationError', 'Enter a valid email.');
-    const created = await applications.create(req.item.id, email, req.validated.status || 'pending');
+    const created = await applications.create(req.item.id, email);
     res.status(201).json(created);
 }
 async function report(req, res) {

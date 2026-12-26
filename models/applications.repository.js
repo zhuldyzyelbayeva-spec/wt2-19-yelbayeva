@@ -8,7 +8,7 @@ async function list(id) {
     return rows;
 }
 
-async function create(id, email, status) {
+async function create(id, email) {
     const client = await pool.connect();
     try {
         await client.query('BEGIN');
@@ -17,9 +17,9 @@ async function create(id, email, status) {
         if (!locked.rowCount) throw new DomainError('NotFound', 'Vacancy not found.');
         if (!locked.rows[0].open) throw new DomainError('Conflict', 'Application deadline has passed.');
         await client.query('UPDATE vacancies SET application_count=application_count+1 WHERE id=$1', [id]);
-        const { rows } = await client.query(`INSERT INTO applications (vacancy_id,candidate_email,status)
-            VALUES ($1,$2,$3) RETURNING id, vacancy_id AS "vacancyId",
-            candidate_email AS "candidateEmail", status, created_at AS "createdAt"`, [id,email,status]);
+        const { rows } = await client.query(`INSERT INTO applications (vacancy_id,candidate_email)
+            VALUES ($1,$2) RETURNING id, vacancy_id AS "vacancyId",
+            candidate_email AS "candidateEmail", status, created_at AS "createdAt"`, [id,email]);
         await client.query('COMMIT');
         return rows[0];
     } catch (err) {

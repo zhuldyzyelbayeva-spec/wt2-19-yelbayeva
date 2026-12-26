@@ -61,7 +61,7 @@ erDiagram
     }
 ```
 
-The physical schema follows the three-table variant card. One company posts many vacancies; one vacancy receives many applications. Candidates are identified by normalized email (not a separate fourth table). A candidate can apply to many vacancies and a vacancy can receive applications from many candidates: logically M:N, represented by applications with the unique pair (vacancy_id, candidate_email). Candidate email is an attribute, not a foreign key to a nonexistent table.
+The physical schema follows the three-table variant card. One company posts many vacancies; one vacancy receives many applications. Candidates are identified by normalized email (not a separate fourth table). A candidate can apply to many vacancies and a vacancy can receive applications from many candidates: logically M:N, represented by applications with the unique pair (vacancy_id, candidate_email). Candidate email is an attribute, not a foreign key to a nonexistent table. This is a logical M:N relationship, not a physical two-FK junction. The assignment and variant card specify three tables; a fourth candidates table would be necessary for two physical foreign keys and should be added only with instructor approval.
 
 ```mermaid
 erDiagram
@@ -75,7 +75,7 @@ The second diagram shows the logical relationship only; `CANDIDATE_EMAIL` is not
 - `companies.name` is unique. `vacancies` has a unique company/title/city combination. Applications have a unique vacancy/email pair.
 - Both foreign keys use **ON DELETE RESTRICT**: a company with vacancies and a vacancy with applications must not be deleted accidentally.
 - CHECK constraints protect employment, salary bounds, currency, nonnegative application count, candidate email normalization and application status. The deadline must be in the future for new or updated vacancies; this changing rule is checked by the service.
-- Indexes cover company_id, vacancy_id, title and candidate_email. PostgreSQL may use sequential scans for small data and substring searches; the title index supports ordered/range lookups.
+- Indexes cover company_id, vacancy_id, title and candidate_email. The B-tree title index supports ordered/range lookups; it does not accelerate the implemented substring predicate strpos(lower(title), lower($1)). A trigram index and compatible predicate could be added if needed. PostgreSQL may choose sequential scans on small tables.
 - Seed: 10 vacancies, 10 companies and 6 applications, including a company named after the student. One example vacancy is in EUR. Sample companies and emails are fictional.
 - I use `pg` rather than an ORM because it makes SQL, joins, transactions and parameter binding explicit. A single pool reads DATABASE_URL and closes on SIGINT/SIGTERM.
 
@@ -117,11 +117,11 @@ Example POST / PUT JSON (choose a future deadline):
 }
 ```
 
-Currency defaults to KZT. Company is resolved by unique name, keeping the A2 form compatible.
+Currency defaults to KZT on POST. PUT preserves the stored currency if omitted, and changes it only when an allowed currency is supplied. Company is resolved by unique name, keeping the A2 form compatible.
 
-Application POST body: `{"candidateEmail":"candidate@example.com","status":"pending"}`. Status defaults to pending; the email is normalized to lowercase.
+Application POST body: `{"candidateEmail":"candidate@example.com","status":"pending"}`. New applications always start as pending (other statuses on POST return 400); the email is normalized to lowercase. Seeded historical applications may have other statuses.
 
-Errors: 400 invalid input or UUID, 404 missing record, 409 duplicate or referenced deletion, 502 upstream failure, 504 upstream timeout. SQLSTATE 23505, 23503 (and 23001 for RESTRICT), 23514, 22P02 are handled centrally; raw database messages are logged server-side only.
+Errors: 400 invalid input or UUID, 404 missing record, 409 duplicate or referenced deletion, 502 upstream failure, 504 upstream timeout. SQLSTATE 23505, 23503 (and 23001 for RESTRICT), 23514, 22021, 22P02 are handled centrally; raw database messages are logged server-side only.
 
 ## Transaction: submit application
 
@@ -185,4 +185,8 @@ Create a separate empty PostgreSQL database `careerhub_test` and run:
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/careerhub_test npm test
 ```
 
-PowerShell: set `$env:TEST_DATABASE_URL="postgresql://postgres:your_password@localhost:5432/careerhub_test"`, then `npm test`. The integration suite runs schema/seed and tests CRUD, SQL injection, transaction rollback, report, mock upstream status handling/cache and A2 pages. The calculator unit tests also run. Without TEST_DATABASE_URL, database integration tests are explicitly skipped.
+PowerShell: set `$env:TEST_DATABASE_URL="postgresql://postgres:your_password@localhost:5432/careerhub_test"`, then `npm test`. The integration suite runs schema/seed and tests CRUD, SQL injection, transaction rollback, report, mock upstream status handling/cache and A2 pages. The regression tests specifically cover preserving EUR on PUT, rejecting null characters with HTTP 400, and blocking non-pending initial statuses. The calculator unit tests also run. Without TEST_DATABASE_URL, database integration tests are explicitly skipped.
+
+## Submission (Git)
+
+The supplied Git bundle contains branch a3 and its commit history. Import it into the existing repository with `git fetch /path/to/careerhub-a3.bundle a3:a3` if the local branch does not exist, then `git switch a3`. Push the branch to your own GitHub repository, open a pull request from a3 into main, and merge it. After GitHub merges the pull request, run `git switch main`, `git pull --ff-only origin main`, `git tag a3-final` and `git push origin a3-final`. Do not create the final tag before verifying the merge. The supplied local bundle alone is not evidence of a GitHub pull request.

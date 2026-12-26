@@ -14,4 +14,6 @@ The A1 usage declaration remains available in the prior Git history at `a1-final
 
 ## Assignment 3
 
-ChatGPT assisted with the PostgreSQL schema and seeds, parameterized repositories, API routes, transaction, report, external API clients, Postman collection, automated tests, and documentation. The archived A2 project was used as the baseline. The student should personally review the implementation, run it and prepare for the defense. The sample records are fictional; live upstream results are not fabricated.
+ChatGPT generated the A3 implementation based on the archived A2 project, including the PostgreSQL schema and seed data, parameterized repositories, API routes, transaction, report, external API clients, Postman collection, automated tests, documentation, and Git commits. ChatGPT also ran the automated tests and the Newman collection in its own test environment. Following a separate review supplied by the student, ChatGPT implemented and tested the currency preservation, invalid text handling, and initial application status fixes.
+
+The student has provided the assignment and review feedback. The scope of the student's independent implementation, verification, and modifications is not documented here; those activities should be recorded accurately after they are performed. The student should check course AI-use rules before submission and be able to explain and modify the implementation. The Git authorship has been retained. The sample records are fictional; live upstream results are not fabricated.

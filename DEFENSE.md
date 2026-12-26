@@ -4,7 +4,7 @@
 
 My project is CareerHub, a job board for vacancies and internships. In A2 I used a JSON file for vacancies. In A3 I moved vacancy data to PostgreSQL and kept the same Express/EJS website.
 
-I have three tables: companies, vacancies and applications. A company may have many vacancies, and a vacancy may have many applications. Candidates are identified by email. The applications table represents the many-to-many relationship between candidate emails and vacancies.
+I have three tables: companies, vacancies and applications. A company may have many vacancies, and a vacancy may have many applications. Candidates are identified by email. The applications table represents a logical many-to-many relationship between candidate emails and vacancies. The variant card specifies three tables, so email identifies the candidate rather than using a separate candidate foreign key. A physical M:N with two foreign keys would require a fourth candidates table.
 
 I use the pg library and parameterized SQL. The application submission uses a transaction: it increments the vacancy application count and inserts the application. If the insert fails, the count is rolled back. The report groups applications by company. I also use ExchangeRate-API to convert EUR salaries to KZT, and Arbeitnow to search sample job listings. External calls have a five-second timeout and a ten-minute cache.
 
@@ -22,12 +22,12 @@ I use the pg library and parameterized SQL. The application submission uses a tr
 ## Questions
 
 - **PK vs FK vs UNIQUE?** PK identifies each row and cannot be null; FK points to an existing parent row; UNIQUE prevents duplicate values or combinations.
-- **M:N?** A link table stores one row per relationship. The unique vacancy/email pair prevents applying twice. Here the variant uses candidate_email instead of a separate candidate table.
+- **M:N?** A link table stores one row per relationship. The unique vacancy/email pair prevents applying twice. Here the variant uses candidate_email instead of a separate candidate table, so this relationship is logical rather than a two-foreign-key physical junction.
 - **ON DELETE?** RESTRICT blocks removing a referenced row, CASCADE removes dependent rows, SET NULL clears a nullable FK. We use RESTRICT to preserve applications.
 - **SQL injection?** Concatenating a user's input into SQL lets it change the SQL structure. Parameters ($1, $2) keep values separate. ORDER BY identifiers must use an explicit whitelist.
 - **ACID?** Atomicity: all or nothing. Consistency: rules stay true. Isolation: concurrent transactions do not interfere incorrectly. Durability: committed data survives a crash.
 - **ORM?** It maps tables to objects and generates queries; raw SQL gives direct control over JOINs and transactions.
-- **Index?** A data structure that speeds up some searches, joins and sorting; it uses storage and makes writes more expensive.
+- **Index?** A data structure that speeds up some searches, joins and sorting; it uses storage and makes writes more expensive. The B-tree title index is not used to speed up strpos substring searches.
 - **INNER vs LEFT JOIN?** INNER keeps matches only. LEFT keeps all rows from the left table even without a match. The report uses LEFT JOIN to include zero-application companies.
 - **Why server-side external APIs?** The server validates input, protects configuration, enforces timeouts and caches responses.
 - **502 vs 504?** 502 means the upstream response failed or was invalid; 504 means it did not respond within the deadline.

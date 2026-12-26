@@ -17,3 +17,9 @@ The complete collection ran against two local application processes using Newman
 - Both external APIs returned live 200 responses.
 - First exchange conversion: 3523 ms; repeated cached conversion: 2 ms in this run.
 - Wrong upstream base URL on port 3001 returned 502 as expected.
+
+## Review fixes — retest
+
+After the review feedback, the revised code was tested on a fresh local PostgreSQL 19 beta database. Setup succeeded twice; all 17 automated tests passed (0 failures), including the three new regression tests. The complete Newman collection ran 26 requests and 55 assertions with 0 failures, including real upstream responses and the deliberate 502 failure. The first live conversion took 4202 ms and the cached repetition took 3 ms. These timings and live provider availability are specific to this run.
+
+The reviewer separately reported testing the earlier revision on PostgreSQL 16; the revised build was tested here on PostgreSQL 19 beta, not independently re-tested on 16.

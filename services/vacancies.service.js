@@ -32,6 +32,8 @@ function parseListQuery(query) {
     if (query.q !== undefined) {
         if (typeof query.q !== 'string' || query.q.length > 200) {
             fields.q = 'Search must be text of at most 200 characters.';
+        } else if (query.q.includes('\0')) {
+            fields.q = 'Search cannot contain a null character.';
         } else q = query.q.trim();
     }
     const employment = choice('employment', EMPLOYMENTS, '');

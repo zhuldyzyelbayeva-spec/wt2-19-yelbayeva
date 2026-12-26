@@ -8,6 +8,7 @@ function errorHandler(err, req, res, next) {
         '23001': [409, 'Related records prevent this operation.'],
         '23503': [req.method === 'DELETE' || req.path.endsWith('/delete') ? 409 : 400, 'Related records prevent this operation.'],
         '23514': [400, 'A database constraint was violated.'],
+        '22021': [400, 'Invalid character in input.'],
         '22P02': [400, 'Invalid identifier or value.']
     };
     const mapped = dbErrors[err.code];
